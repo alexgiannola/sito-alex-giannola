@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analisi gratuita | Alex Giannola, Consulente Finanziario Indipendente</title>
+<meta name="description" content="Prenota una call gratuita di 10 minuti con Alex Giannola, consulente finanziario indipendente fee-only iscritto OCF. Ti richiamo entro 24 ore.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://alexgiannola.it/contatti.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Analisi gratuita | Alex Giannola">
+<meta property="og:description" content="Call gratuita di 10 minuti con un consulente finanziario indipendente fee-only. Ti richiamo entro 24 ore.">
+<meta property="og:url" content="https://alexgiannola.it/contatti.html">
+<meta property="og:image" content="https://alexgiannola.it/assets/alex.jpg">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Alex Giannola">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/contatti.css">
+
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
+<meta name="theme-color" content="#003459">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" aria-label="Alex Giannola - Consulente Finanziario Indipendente">
+      <img src="assets/logo-navbar.png" alt="Alex Giannola, Consulente Finanziario Indipendente" class="logo-img">
+    </a>
+    <button class="nav-toggle" aria-label="Apri menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links nav-links-minimal">
+      <li><a href="chi-sono.html">Chi sono</a></li>
+      <li><a href="index.html#differenza">Indipendente vs. Banca</a></li>
+      <li><a href="index.html#metodo">Metodo</a></li>
+      <li><a href="calcolatori.html">Calcolatori</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="dicono-di-me.html">Dicono di me</a></li>
+      <li><a href="index.html#risorse">Risorse gratuite</a></li>
+      <li><a href="contatti.html" class="cta-link">Analisi gratuita</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="ct-hero">
+  <div class="container">
+    <span class="eyebrow">Analisi gratuita</span>
+    <h1>Prenota la tua <em>consulenza gratuita</em>.</h1>
+    <p class="lead">Lasciami i tuoi dati: ti richiamo entro 24 ore per fissare una call introduttiva di 10 minuti, senza impegno.</p>
+  </div>
+</section>
+
+<section class="ct-main">
+  <div class="container ct-grid">
+
+    <div class="ct-card" id="ct-card">
+      <div id="ct-form-wrap">
+        <h2>Raccontami la tua situazione</h2>
+        <form id="ct-form" novalidate>
+          <div class="ct-row">
+            <label>Nome *<input type="text" name="nome" autocomplete="given-name" required></label>
+            <label>Cognome *<input type="text" name="cognome" autocomplete="family-name" required></label>
+          </div>
+          <div class="ct-row">
+            <label>Email *<input type="email" name="email" autocomplete="email" required></label>
+            <label>Telefono *<input type="tel" name="telefono" autocomplete="tel" required></label>
+          </div>
+          <label>Di cosa hai bisogno?
+            <select name="argomento">
+              <option value="Analisi del mio portafoglio">Analisi del mio portafoglio</option>
+              <option value="Voglio iniziare a investire">Voglio iniziare a investire</option>
+              <option value="Confronto con la mia banca o il mio consulente">Confronto con la mia banca o il mio consulente</option>
+              <option value="Pianificazione (pensione, obiettivi, patrimonio)">Pianificazione (pensione, obiettivi, patrimonio)</option>
+              <option value="Altro">Altro</option>
+            </select>
+          </label>
+          <label>Quando preferisci essere richiamato?
+            <select name="fascia">
+              <option value="Mattina">Mattina</option>
+              <option value="Pomeriggio">Pomeriggio</option>
+              <option value="Sera">Sera</option>
+              <option value="Indifferente">Indifferente</option>
+            </select>
+          </label>
+          <label>Messaggio (facoltativo)
+            <textarea name="messaggio" rows="4" placeholder="Due righe sulla tua situazione e su cosa vorresti capire."></textarea>
+          </label>
+          <input type="text" name="_honey" class="ct-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="ct-check">
+            <input type="checkbox" name="privacy" required>
+            <span>Ho letto l'<a href="privacy-cookie-policy.html" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato. *</span>
+          </label>
+          <p class="ct-error" id="ct-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary ct-submit" id="ct-submit"><span id="ct-label">Prenota l'analisi gratuita</span> <span class="arrow">→</span></button>
+          <p class="ct-note">Nessun impegno. I tuoi dati non vengono ceduti a nessuno.</p>
+        </form>
+      </div>
+      <div class="ct-success" id="ct-success" hidden>
+        <div class="ct-success-icon">✓</div>
+        <h2>Richiesta inviata.</h2>
+        <p>Grazie! Ti richiamo entro 24 ore per fissare la call. Se hai urgenza scrivimi su <a href="https://wa.me/393514010292" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      </div>
+    </div>
+
+    <aside class="ct-side">
+      <div class="ct-box">
+        <h3>Cosa succede dopo?</h3>
+        <ol class="ct-steps">
+          <li><strong>Ti richiamo entro 24 ore</strong><span>Fissiamo insieme data e ora della call.</span></li>
+          <li><strong>Call di 10 minuti</strong><span>Mi racconti la tua situazione e i tuoi obiettivi, senza impegno.</span></li>
+          <li><strong>Analisi e prossimi passi</strong><span>Ti dico onestamente cosa vedo e se ha senso lavorare insieme.</span></li>
+        </ol>
+      </div>
+      <div class="ct-box">
+        <h3>Preferisci scrivermi?</h3>
+        <p class="ct-contact"><a href="mailto:alex.giannola@gmail.com">alex.giannola@gmail.com</a></p>
+        <p class="ct-contact"><a href="https://wa.me/393514010292?text=Ciao%20Alex%2C%20ti%20ho%20trovato%20sul%20tuo%20sito" target="_blank" rel="noopener">WhatsApp +39 351 401 0292</a></p>
+        <p class="ct-contact-sub">Palermo · Milano · Online</p>
+      </div>
+      <div class="ct-box ct-trust">
+        <ul>
+          <li>Consulente finanziario indipendente iscritto all'OCF, delibera n. 1857 del 22/02/2022</li>
+          <li>Fee-only: pago io solo se lavori con me, nessuna commissione sui prodotti</li>
+          <li>Il tuo denaro resta sempre sul tuo conto, mai sul mio</li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<section class="calc-cta" style="padding-top:0">
+  <div class="container" style="text-align:center">
+    <p style="color:var(--ink-soft);font-size:14px;text-align:center">Non sei ancora pronto? Prova prima i <a href="calcolatori.html" style="text-decoration:underline">calcolatori gratuiti</a> o iscriviti alla <a href="newsletter.html" style="text-decoration:underline">newsletter</a>.</p>
+  </div>
+</section>
+
+<footer class="footer footer-minimal">
+  <div class="container">
+    <div class="footer-min-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <img src="assets/logo-footer.png" alt="Alex Giannola, Consulente Finanziario Indipendente" class="logo-img">
+        </div>
+      </div>
+      <div class="footer-min-links">
+        <a href="https://www.youtube.com/@AlexGiannola" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/alexgiannola_finance" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://substack.com/@alexgiannola" target="_blank" rel="noopener">Substack</a>
+        <a href="https://www.linkedin.com/in/alexgiannola" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:alex.giannola@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <a href="informativa-precontrattuale.html">Informativa precontrattuale</a>
+      <span class="footer-legal-sep">|</span>
+      <a href="informativa-esg.html">Informativa ESG</a>
+      <span class="footer-legal-sep">|</span>
+      <a href="informativa-acf.html">Informativa ACF</a>
+      <span class="footer-legal-sep">|</span>
+      <a href="privacy-cookie-policy.html">Privacy e Cookies</a>
+      <span class="footer-legal-sep">|</span>
+      <a href="note-legali.html">Note Legali</a>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Alex Giannola, Consulente Finanziario Indipendente. P.IVA 07262170827</div>
+      <div>Delibera dell'Organismo (OCF) n. 1857 del 22 febbraio 2022</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+(function () {
+  var ENDPOINT = 'https://formsubmit.co/ajax/alex.giannola@gmail.com';
+  var form = document.getElementById('ct-form');
+  var errorEl = document.getElementById('ct-error');
+  var btn = document.getElementById('ct-submit');
+  var label = document.getElementById('ct-label');
+  var sending = false;
+
+  function showError(m) { errorEl.textContent = m; errorEl.hidden = false; }
+  function showSuccess() {
+    document.getElementById('ct-form-wrap').hidden = true;
+    document.getElementById('ct-success').hidden = false;
+    document.getElementById('ct-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    errorEl.hidden = true;
+
+    var f = form;
+    var nome = f.nome.value.trim(), cognome = f.cognome.value.trim(),
+        email = f.email.value.trim(), telefono = f.telefono.value.trim();
+
+    if (!nome || !cognome || !email || !telefono) { showError('Compila nome, cognome, email e telefono.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showError('Controlla l\'indirizzo email, sembra non valido.'); return; }
+    if (!f.privacy.checked) { showError('Per inviare la richiesta devi accettare l\'informativa privacy.'); return; }
+    if (f._honey.value) { showSuccess(); return; }
+
+    var data = {
+      _subject: 'Nuova richiesta analisi gratuita: ' + nome + ' ' + cognome,
+      _template: 'table',
+      _captcha: 'false',
+      Nome: nome,
+      Cognome: cognome,
+      email: email,
+      Telefono: telefono,
+      Argomento: f.argomento.value,
+      'Fascia oraria preferita': f.fascia.value,
+      Messaggio: f.messaggio.value.trim() || '(nessun messaggio)',
+      'Privacy accettata': 'Sì'
+    };
+
+    sending = true; btn.disabled = true; label.textContent = 'Invio in corso...';
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j && (j.success === 'true' || j.success === true)) { showSuccess(); }
+      else { throw new Error('fail'); }
+    })
+    .catch(function () {
+      sending = false; btn.disabled = false; label.textContent = 'Prenota l\'analisi gratuita';
+      showError('Non sono riuscito a inviare la richiesta. Riprova tra un attimo, oppure scrivimi su WhatsApp o a alex.giannola@gmail.com.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
