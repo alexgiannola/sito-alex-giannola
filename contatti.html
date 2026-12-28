@@ -227,20 +227,28 @@
 
     sending = true; btn.disabled = true; label.textContent = 'Invio in corso...';
 
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+
+    function fail(msg) {
+      clearTimeout(timer);
+      sending = false; btn.disabled = false; label.textContent = 'Prenota l\'analisi gratuita';
+      showError(msg || 'Non sono riuscito a inviare la richiesta. Riprova tra un attimo, oppure scrivimi su WhatsApp o a alex.giannola@gmail.com.');
+    }
+
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
     })
     .then(function (r) { return r.json(); })
     .then(function (j) {
+      clearTimeout(timer);
       if (j && (j.success === 'true' || j.success === true)) { showSuccess(); }
-      else { throw new Error('fail'); }
+      else { fail(); }
     })
-    .catch(function () {
-      sending = false; btn.disabled = false; label.textContent = 'Prenota l\'analisi gratuita';
-      showError('Non sono riuscito a inviare la richiesta. Riprova tra un attimo, oppure scrivimi su WhatsApp o a alex.giannola@gmail.com.');
-    });
+    .catch(function () { fail(); });
   });
 })();
 </script>
