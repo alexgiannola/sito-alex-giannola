@@ -1157,6 +1157,7 @@ section { padding: clamp(60px, 7vw, 100px) 0; position: relative; }
 .lp-podcast-btn svg { width: 34px; height: 34px; flex: none; }
 .lp-podcast-btn:hover { transform: translateY(-2px); background: rgba(0,52,89,.04); }
 .lp-podcast-sp { border-color: #1db954; }
+.lp-podcast-ap { border-color: #A24FD6; }
 .lp-podcast-yt { border-color: var(--firebrick-red); }
 .lp-podcast-cover { display: block; width: 100%; max-width: 420px; margin: 0 auto; border-radius: 14px; box-shadow: 0 30px 60px -28px rgba(0,52,89,.55); }
 .lp-channels-grid.lp-channels-3 { grid-template-columns: repeat(3, 1fr); }
