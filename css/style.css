@@ -1154,7 +1154,7 @@ section { padding: clamp(60px, 7vw, 100px) 0; position: relative; }
   font-size: 17px; color: var(--deep-space-blue); background: transparent;
   transition: transform .2s var(--ease-out), background .2s;
 }
-.lp-podcast-btn svg { width: 34px; height: 34px; flex: none; }
+.lp-podcast-btn svg, .lp-podcast-btn img { width: 34px; height: 34px; flex: none; }
 .lp-podcast-btn:hover { transform: translateY(-2px); background: rgba(0,52,89,.04); }
 .lp-podcast-sp { border-color: #1db954; }
 .lp-podcast-ap { border-color: #A24FD6; }
