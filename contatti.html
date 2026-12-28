@@ -183,7 +183,8 @@
 <script src="js/main.js"></script>
 <script>
 (function () {
-  var ENDPOINT = 'https://formsubmit.co/ajax/alex.giannola@gmail.com';
+  var ENDPOINT = 'https://api.web3forms.com/submit';
+  var ACCESS_KEY = '6008ddf2-8326-4fd4-a111-bf4dfa811d8e';
   var form = document.getElementById('ct-form');
   var errorEl = document.getElementById('ct-error');
   var btn = document.getElementById('ct-submit');
@@ -212,11 +213,10 @@
     if (f._honey.value) { showSuccess(); return; }
 
     var data = {
-      _subject: 'Nuova richiesta analisi gratuita: ' + nome + ' ' + cognome,
-      _template: 'table',
-      _captcha: 'false',
-      Nome: nome,
-      Cognome: cognome,
+      access_key: ACCESS_KEY,
+      subject: 'Nuova richiesta analisi gratuita: ' + nome + ' ' + cognome,
+      from_name: 'Sito alexgiannola.it',
+      name: nome + ' ' + cognome,
       email: email,
       Telefono: telefono,
       Argomento: f.argomento.value,
