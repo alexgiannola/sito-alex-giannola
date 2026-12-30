@@ -98,7 +98,7 @@
   function mainView(b) {
     b.innerHTML =
       '<h2>Cookie</h2>' +
-      '<p>Questo sito utilizza cookie tecnici e, con il tuo consenso, cookie di marketing. Dettagli nella <a href="privacy-cookie-policy.html#cookie">Cookie Policy</a>.</p>' +
+      '<p>Questo sito utilizza cookie tecnici e, con il tuo consenso, cookie statistici. Dettagli nella <a href="privacy-cookie-policy.html#cookie">Cookie Policy</a>.</p>' +
       '<div class="ck-actions">' +
       '<button type="button" class="ck-btn" data-ck="denied">Rifiuta</button>' +
       '<button type="button" class="ck-btn" data-ck="custom">Personalizza</button>' +
