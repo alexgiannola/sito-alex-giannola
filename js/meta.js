@@ -69,16 +69,19 @@
   function css() {
     var s = document.createElement('style');
     s.textContent =
-      '.ck-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:760px;margin:0 auto;background:#003459;color:#F0EDEE;border-radius:12px;padding:20px 22px;box-shadow:0 20px 50px -12px rgba(0,0,0,.45);font-family:Ubuntu,sans-serif;font-size:14px;line-height:1.5}' +
-      '.ck-banner h2{font-size:16px;margin:0 0 6px;color:#fff;font-weight:700}' +
-      '.ck-banner p{max-width:none;margin:0 0 14px;color:rgba(240,237,238,.88)}' +
+      '.ck-banner{position:fixed;left:16px;bottom:16px;z-index:9999;width:calc(100% - 32px);max-width:460px;background:#003459;color:#F0EDEE;border-radius:10px;padding:20px 22px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);font-family:Ubuntu,sans-serif;font-size:14px;line-height:1.5}' +
+      '.ck-banner h2{font-size:17px;margin:0 0 8px;color:#fff;font-weight:700}' +
+      '.ck-banner p{max-width:none;margin:0 0 16px;color:rgba(240,237,238,.9)}' +
       '.ck-banner a{color:#fff;text-decoration:underline}' +
-      '.ck-actions{display:flex;gap:10px;flex-wrap:wrap}' +
-      '.ck-btn{flex:1 1 140px;font:inherit;font-weight:500;padding:12px 18px;border-radius:999px;border:2px solid #F0EDEE;background:transparent;color:#F0EDEE;cursor:pointer;transition:all .2s}' +
+      '.ck-actions{display:flex;gap:8px}' +
+      '.ck-btn{flex:1;font:inherit;font-size:13.5px;font-weight:500;padding:10px 8px;border-radius:8px;border:1.5px solid rgba(240,237,238,.7);background:transparent;color:#F0EDEE;cursor:pointer;transition:all .2s}' +
       '.ck-btn:hover{background:rgba(240,237,238,.12)}' +
       '.ck-btn.ck-accept{background:#DF2935;border-color:#DF2935;color:#fff}' +
       '.ck-btn.ck-accept:hover{background:#c61f2b;border-color:#c61f2b}' +
-      '@media(max-width:560px){.ck-banner{left:10px;right:10px;bottom:10px;padding:16px}}';
+      '.ck-opt{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:13.5px}' +
+      '.ck-opt input{margin-top:3px;width:17px;height:17px;accent-color:#DF2935;flex:none}' +
+      '.ck-opt small{display:block;color:rgba(240,237,238,.75);font-size:12.5px}' +
+      '@media(max-width:560px){.ck-banner{left:10px;bottom:10px;width:calc(100% - 20px);padding:16px}}';
     document.head.appendChild(s);
   }
 
@@ -87,23 +90,46 @@
     if (b) b.parentNode.removeChild(b);
   }
 
+  function choose(v) {
+    lsSet(v); closeBanner();
+    if (v === 'granted') loadPixel(); else unloadPixel();
+  }
+
+  function mainView(b) {
+    b.innerHTML =
+      '<h2>Cookie</h2>' +
+      '<p>Questo sito utilizza cookie tecnici e, con il tuo consenso, cookie di marketing. Dettagli nella <a href="privacy-cookie-policy.html#cookie">Cookie Policy</a>.</p>' +
+      '<div class="ck-actions">' +
+      '<button type="button" class="ck-btn" data-ck="denied">Rifiuta</button>' +
+      '<button type="button" class="ck-btn" data-ck="custom">Personalizza</button>' +
+      '<button type="button" class="ck-btn ck-accept" data-ck="granted">Accetta</button>' +
+      '</div>';
+  }
+
+  function customView(b) {
+    b.innerHTML =
+      '<h2>Personalizza</h2>' +
+      '<label class="ck-opt"><input type="checkbox" checked disabled><span>Cookie tecnici<small>Necessari al funzionamento del sito. Sempre attivi.</small></span></label>' +
+      '<label class="ck-opt"><input type="checkbox" id="ck-mkt"' + (granted() ? ' checked' : '') + '><span>Cookie di marketing<small>Meta Pixel: misura e ottimizza le campagne su Facebook e Instagram.</small></span></label>' +
+      '<div class="ck-actions" style="margin-top:14px">' +
+      '<button type="button" class="ck-btn" data-ck="back">Indietro</button>' +
+      '<button type="button" class="ck-btn ck-accept" data-ck="save">Salva preferenze</button>' +
+      '</div>';
+  }
+
   function showBanner() {
     if (document.getElementById('ck-banner')) return;
     var b = document.createElement('div');
     b.id = 'ck-banner'; b.className = 'ck-banner';
     b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Preferenze cookie');
-    b.innerHTML =
-      '<h2>Cookie e privacy</h2>' +
-      '<p>Uso cookie tecnici per far funzionare il sito. Con il tuo consenso uso anche il Pixel di Meta per misurare le campagne pubblicitarie e capire quali contenuti funzionano. Puoi rifiutare senza conseguenze. Dettagli nella <a href="privacy-cookie-policy.html#cookie">Cookie Policy</a>.</p>' +
-      '<div class="ck-actions">' +
-      '<button type="button" class="ck-btn" data-ck="denied">Rifiuta</button>' +
-      '<button type="button" class="ck-btn ck-accept" data-ck="granted">Accetta</button>' +
-      '</div>';
+    mainView(b);
     b.addEventListener('click', function (e) {
-      var v = e.target && e.target.getAttribute('data-ck');
+      var v = e.target && e.target.getAttribute && e.target.getAttribute('data-ck');
       if (!v) return;
-      lsSet(v); closeBanner();
-      if (v === 'granted') loadPixel(); else unloadPixel();
+      if (v === 'custom') customView(b);
+      else if (v === 'back') mainView(b);
+      else if (v === 'save') choose(document.getElementById('ck-mkt').checked ? 'granted' : 'denied');
+      else choose(v);
     });
     document.body.appendChild(b);
   }
