@@ -266,7 +266,10 @@
     label.textContent = 'Invio in corso...';
 
     fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
-      .then(function () { showSuccess(); })
+      .then(function () {
+        if (window.alexMeta) alexMeta.track('Lead', { content_name: 'Newsletter' }, { email: email, phone: telefono, first_name: nome, last_name: cognome });
+        showSuccess();
+      })
       .catch(function () {
         sending = false;
         submitBtn.disabled = false;
@@ -276,5 +279,6 @@
   });
 })();
 </script>
+<script src="js/meta.js" defer></script>
 </body>
 </html>

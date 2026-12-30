@@ -245,12 +245,16 @@
     .then(function (r) { return r.json(); })
     .then(function (j) {
       clearTimeout(timer);
-      if (j && (j.success === 'true' || j.success === true)) { showSuccess(); }
+      if (j && (j.success === 'true' || j.success === true)) {
+        if (window.alexMeta) alexMeta.track('Lead', { content_name: 'Analisi gratuita' }, { email: email, phone: telefono, first_name: nome, last_name: cognome });
+        showSuccess();
+      }
       else { fail(); }
     })
     .catch(function () { fail(); });
   });
 })();
 </script>
+<script src="js/meta.js" defer></script>
 </body>
 </html>
